@@ -294,29 +294,25 @@ index cd8ad61..1fa9ea7 100644
  ["browser_backup_warning_banner.js"]
 diff --git a/browser/components/preferences/tests/browser_browser_style.js b/browser/components/preferences/tests/browser_browser_style.js
 new file mode 100644
-index 00000000..67e9ac88
+index 0000000..37824f3
 --- /dev/null
 +++ b/browser/components/preferences/tests/browser_browser_style.js
-@@ -0,0 +1,115 @@
+@@ -0,0 +1,101 @@
 +/* Any copyright is dedicated to the Public Domain.
 + * http://creativecommons.org/publicdomain/zero/1.0/ */
 +
 +"use strict";
 +
-+async function test_browser_style_picker(redesignEnabled) {
++add_task(async function test_browser_style_picker() {
 +  await SpecialPowers.pushPrefEnv({
 +    set: [
-+      ["browser.settings-redesign.enabled", redesignEnabled],
 +      ["browser.nova.enabled", true],
 +      ["browser.photon.enabled", false],
 +      ["browser.uidensity", 1],
 +    ],
 +  });
 +
-+  await openPreferencesViaOpenPreferencesAPI(
-+    redesignEnabled ? "appearance" : "general",
-+    { leaveOpen: true }
-+  );
++  await openPreferencesViaOpenPreferencesAPI("appearance", { leaveOpen: true });
 +  let win = gBrowser.selectedBrowser.contentWindow;
 +  let doc = win.document;
 +  await TestUtils.waitForCondition(
@@ -352,13 +348,11 @@ index 00000000..67e9ac88
 +      1,
 +      "Density is preserved"
 +    );
-+    if (redesignEnabled) {
-+      let density = getSettingControl("uiDensity", win);
-+      await TestUtils.waitForCondition(
-+        () => BrowserTestUtils.isHidden(density) == (style != "nova"),
-+        "Density options follow the active browser style"
-+      );
-+    }
++    let density = getSettingControl("uiDensity", win);
++    await TestUtils.waitForCondition(
++      () => BrowserTestUtils.isHidden(density) == (style != "nova"),
++      "Density options follow the active browser style"
++    );
 +  }
 +
 +  Services.prefs.setBoolPref("browser.nova.enabled", false);
@@ -404,14 +398,6 @@ index 00000000..67e9ac88
 +  }
 +
 +  await BrowserTestUtils.removeTab(gBrowser.selectedTab);
-+}
-+
-+add_task(async function test_browser_style_picker_legacy() {
-+  await test_browser_style_picker(false);
-+});
-+
-+add_task(async function test_browser_style_picker_redesign() {
-+  await test_browser_style_picker(true);
 +});
 diff --git a/browser/locales/en-US/browser/preferences/preferences.ftl b/browser/locales/en-US/browser/preferences/preferences.ftl
 index 7cf7485c..8527dcc0 100644

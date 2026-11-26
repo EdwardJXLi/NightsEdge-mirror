@@ -80,9 +80,8 @@ diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/br
 diff --git a/browser/components/preferences/tests/browser_browser_style.js b/browser/components/preferences/tests/browser_browser_style.js
 --- a/browser/components/preferences/tests/browser_browser_style.js
 +++ b/browser/components/preferences/tests/browser_browser_style.js
-@@ -113,3 +113,47 @@ add_task(async function test_browser_style_picker_legacy() {
- add_task(async function test_browser_style_picker_redesign() {
-   await test_browser_style_picker(true);
+@@ -100,2 +100,46 @@ add_task(async function test_browser_style_picker() {
+   await BrowserTestUtils.removeTab(gBrowser.selectedTab);
  });
 +
 +add_task(async function test_browser_style_toolbar_background() {
