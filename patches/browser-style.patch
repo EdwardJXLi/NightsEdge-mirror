@@ -603,11 +603,11 @@ index f30c5517..e20d9915 100644
    skin/classic/browser/identity-credential-notification.css    (../shared/identity-credential-notification.css)
    skin/classic/browser/menupanel.css                           (../shared/menupanel.css)
 diff --git a/browser/themes/shared/preferences/preferences.css b/browser/themes/shared/preferences/preferences.css
-index e30a31aa..b6ef287f 100644
 --- a/browser/themes/shared/preferences/preferences.css
 +++ b/browser/themes/shared/preferences/preferences.css
-@@ -1275,6 +1275,22 @@ richlistitem .text-link:hover {
-   }
+@@ -791,6 +791,22 @@
+ #webAppearanceGroup .description-deemphasized {
+   margin-block-end: var(--space-large);
  }
  
 +.browser-style-picker .setting-chooser-item {
@@ -626,6 +626,5 @@ index e30a31aa..b6ef287f 100644
 +  }
 +}
 +
- #webAppearanceGroup .description-deemphasized {
-   margin-block-end: var(--space-large);
- }
+ /** SRD setting-chooser control START **/
+ .setting-chooser-item {

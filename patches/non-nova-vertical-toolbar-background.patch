@@ -9,7 +9,7 @@ diff --git a/browser/base/content/browser-customtitlebar.js b/browser/base/conte
  
      this._initialized = true;
      this._update();
-@@ -48,9 +49,13 @@ var CustomTitlebar = {
+@@ -48,9 +49,20 @@ var CustomTitlebar = {
      return document.documentElement.hasAttribute("customtitlebar");
    },
  
@@ -18,6 +18,13 @@ diff --git a/browser/base/content/browser-customtitlebar.js b/browser/base/conte
      if (topic == "nsPref:changed") {
 -      this._readPref();
 +      if (prefName == "browser.nova.enabled") {
++        // TabBarVisibility only updates the bookmarks toolbar in Nova.
++        if (!Services.prefs.getBoolPref(prefName)) {
++          document
++            .getElementById("PersonalToolbar")
++            .classList.remove("browser-titlebar");
++        }
++
 +        TabBarVisibility.update();
 +      } else {
 +        this._readPref();
@@ -25,39 +32,13 @@ diff --git a/browser/base/content/browser-customtitlebar.js b/browser/base/conte
      }
    },
  
-@@ -84,5 +89,6 @@ var CustomTitlebar = {
+@@ -84,5 +96,6 @@ var CustomTitlebar = {
  
    uninit() {
      Services.prefs.removeObserver(this._prefName, this);
 +    Services.prefs.removeObserver("browser.nova.enabled", this);
    },
  };
-diff --git a/browser/components/tabbrowser/content/tab-bar-visibility.js b/browser/components/tabbrowser/content/tab-bar-visibility.js
---- a/browser/components/tabbrowser/content/tab-bar-visibility.js
-+++ b/browser/components/tabbrowser/content/tab-bar-visibility.js
-@@ -39,13 +39,14 @@ var TabBarVisibility = {
-     // window, so they share the titlebar's background and inactive styling.
-     let isTitlebar = CustomTitlebar.enabled && hideTabsToolbar;
--    let titlebarIds = Services.prefs.getBoolPref("browser.nova.enabled")
--      ? ["nav-bar", "PersonalToolbar"]
--      : ["nav-bar"];
--    for (let id of titlebarIds) {
--      document
--        .getElementById(id)
--        .classList.toggle("browser-titlebar", isTitlebar);
--    }
-+    document
-+      .getElementById("nav-bar")
-+      .classList.toggle("browser-titlebar", isTitlebar);
-+    document
-+      .getElementById("PersonalToolbar")
-+      .classList.toggle(
-+        "browser-titlebar",
-+        isTitlebar && Services.prefs.getBoolPref("browser.nova.enabled")
-+      );
- 
-     if (
-       hideTabsToolbar == tabsToolbar.collapsed &&
 diff --git a/browser/themes/shared/browser-shared.css b/browser/themes/shared/browser-shared.css
 --- a/browser/themes/shared/browser-shared.css
 +++ b/browser/themes/shared/browser-shared.css
