@@ -1,0 +1,10 @@
+diff --git a/browser/app/profile/firefox.js b/browser/app/profile/firefox.js
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -2303,5 +2303,5 @@
+ // Global Nova redesign enabled pref
+-pref("browser.nova.enabled", true, locked);
++pref("browser.nova.enabled", true);
+
+ // Disable singleProfile messaging mitigation (Bug 1963213) for multiProfile feature users
+ pref("messaging-system.profile.singleProfileMessaging.disable", true);
