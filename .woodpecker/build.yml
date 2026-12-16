@@ -19,6 +19,7 @@ steps:
     image: alpine:latest
     commands:
       - 'echo "==> Runner architecture: $(uname -m)"'
+      - apk update
       - apk add --no-cache git bash curl python3
       - bash scripts/fetch-source.sh
 
@@ -348,6 +349,7 @@ steps:
     environment:
       RELEASE_ARTIFACTS_DIR: artifacts
     commands:
+      - apk update
       - apk add --no-cache bash
       - bash scripts/render-website.sh
     when:
